@@ -1,0 +1,32 @@
+<section #section class="experience sheet" id="experience">
+  <div class="sheet__shade"></div>
+
+  <div class="experience-sticky" data-pin>
+    <div class="experience-year" aria-hidden="true" [style.transform]="yearShift()">
+      {{ year() }}
+    </div>
+
+    <div class="experience-head">
+      <h2 appSplitHeading>Where I've worked</h2>
+      <p>Two companies, a diploma, a degree in progress and a side project.</p>
+    </div>
+
+    <div #track class="experience-track">
+      @for (job of jobs; track job.place; let i = $index) {
+        <article class="job" [class.active]="i === activeIndex()" [class.current]="job.current">
+          <span class="job-period mono">{{ job.period }}</span>
+          <h3>{{ job.place }}</h3>
+          <span class="job-role mono">{{ job.role }}</span>
+          <p>{{ job.summary }}</p>
+          @if (job.points.length) {
+            <ul>
+              @for (point of job.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

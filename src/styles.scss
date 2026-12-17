@@ -1,1 +1,201 @@
 /* You can add global styles to this file, and also import other style files */
+$font-sans: 'Geist', system-ui, sans-serif;
+$font-mono: 'Geist Mono', ui-monospace, monospace;
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+:root {
+  --cream: #ece9e1;
+  --cream-dark: #dedad0;
+  --ink: #151515;
+  --black: #111211;
+  --black-soft: #181a18;
+  --line: #2a2c2a;
+  --grey: #64625c;
+  --grey-light: #8f8d86;
+  --mint: #7cf0b2;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 70px;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cream);
+  background: var(--black);
+  overflow-x: clip;
+  cursor: crosshair;
+
+  @media (hover: none) {
+    cursor: auto;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.4vw, 48px);
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.upper {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.split-heading {
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+
+    span {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1s $ease-out var(--delay, 0s);
+    }
+  }
+
+  &.is-visible .word span {
+    transform: none;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 500 13px $font-sans;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+
+  &:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--ink);
+  }
+
+  &--primary {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #0b0c0b;
+
+    &:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #0b0c0b;
+      filter: brightness(1.08);
+    }
+  }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: live-pulse 2s infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 240, 178, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px rgba(124, 240, 178, 0);
+  }
+}
+
+.sheet {
+  position: relative;
+  margin-top: -28px;
+  border-radius: 28px 28px 0 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s ease var(--delay, 0s),
+    transform 1s $ease-out var(--delay, 0s);
+
+  .is-ready & {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .split-heading .word span,
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+body.no-scroll {
+  overflow: hidden;
+}
+
+main {
+  display: block;
+}

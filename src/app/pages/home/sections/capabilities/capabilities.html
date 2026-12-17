@@ -1,0 +1,28 @@
+<section class="capabilities sheet" id="capabilities">
+  <div class="sheet__shade"></div>
+
+  <div class="capabilities-wall">
+    <canvas #canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="capabilities-content">
+    <div class="container">
+      <div class="capabilities-head">
+        <h2 appSplitHeading>What I can do</h2>
+        <p>
+          Most features touch the frontend, the backend and the database. I'm comfortable working on
+          all three.
+        </p>
+      </div>
+
+      @for (item of capabilities; track item.code) {
+        <div class="capability" appInView [threshold]="0.3" [style.--offset]="item.offset + '%'">
+          <h3>
+            <b>{{ item.code }}</b> / {{ item.title }}
+          </h3>
+          <p>{{ item.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

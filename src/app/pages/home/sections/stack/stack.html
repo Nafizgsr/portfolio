@@ -1,0 +1,19 @@
+<section class="stack sheet" id="stack">
+  <div class="sheet__shade"></div>
+
+  <div class="container stack-grid">
+    <div>
+      <h2 appSplitHeading>Stack</h2>
+      <p>
+        The tools I use and how they connect. Drag a node, or hover one to see what it links to.
+      </p>
+      <div class="stack-legend mono">
+        @for (group of groups; track group.id) {
+          <span><i [style.background]="group.color"></i>{{ group.label }}</span>
+        }
+      </div>
+    </div>
+
+    <canvas #canvas class="stack-graph" role="img" [attr.aria-label]="label"></canvas>
+  </div>
+</section>

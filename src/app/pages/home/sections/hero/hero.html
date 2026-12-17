@@ -1,0 +1,50 @@
+<section #section class="hero" id="top" data-no-stack [class.is-ready]="ready()">
+  <div class="hero-sticky">
+    <div #eyebrow class="hero-eyebrow mono upper fade-in" style="--delay: 0.1s">
+      <span>Full-stack developer · Dhaka</span>
+      <span class="hint">Open to full-time roles</span>
+    </div>
+
+    <canvas #canvas class="hero-canvas" role="img" [attr.aria-label]="profile.name"></canvas>
+
+    <div #sheet class="hero-sheet">
+      <div class="sheet-content">
+        <div class="intro">
+          <div class="portrait" [class.empty]="photoFailed()">
+            @if (!photoFailed()) {
+              <img [src]="profile.photo" [alt]="profile.name" (error)="photoFailed.set(true)" />
+            } @else {
+              <span class="mono">your<br />photo</span>
+            }
+          </div>
+          <div>
+            <span class="greeting mono upper">Hi, I'm Nafiz</span>
+            <p>
+              I build web apps from start to finish.
+              <span
+                >The screens people use, and the APIs, databases and background jobs behind
+                them.</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="meta mono">
+          @for (item of meta; track item.label) {
+            <span>{{ item.label }}</span>
+            @if (item.label === 'Status') {
+              <span class="live"><span class="live-dot"></span>{{ item.value }}</span>
+            } @else {
+              <span>{{ item.value }}</span>
+            }
+          }
+        </div>
+
+        <div class="actions">
+          <a class="btn btn--dark" href="#work">See my work</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

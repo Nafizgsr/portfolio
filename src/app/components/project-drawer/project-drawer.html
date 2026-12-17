@@ -1,0 +1,51 @@
+<div
+  class="drawer"
+  [class.open]="!!project()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="drawer-title"
+  [attr.aria-hidden]="!project()"
+>
+  <div class="drawer-backdrop" (click)="close()"></div>
+
+  <div class="drawer-panel">
+    @if (current(); as item) {
+      <div class="drawer-top mono">
+        <span>{{ numberText() }} / 0{{ total }}</span>
+        <button #closeButton class="btn" type="button" (click)="close()">Close</button>
+      </div>
+
+      <span class="drawer-kind mono upper">{{ item.kind }}</span>
+      <h3 id="drawer-title">{{ item.name }}</h3>
+      <p class="drawer-description">{{ item.description }}</p>
+
+      <div class="drawer-meta mono">
+        <div>
+          <b>Role</b><span>{{ item.role }}</span>
+        </div>
+        <div>
+          <b>When</b><span>{{ item.when }}</span>
+        </div>
+        <div>
+          <b>Where</b><span>{{ item.where }}</span>
+        </div>
+      </div>
+
+      <span class="drawer-kind mono upper">What I did</span>
+      <ul>
+        @for (highlight of item.highlights; track highlight; let i = $index) {
+          <li [style.--delay]="0.25 + i * 0.05 + 's'">
+            <span class="mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span>{{ highlight }}</span>
+          </li>
+        }
+      </ul>
+
+      <div class="drawer-stack mono">
+        @for (item of item.stack; track item) {
+          <span>{{ item }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>

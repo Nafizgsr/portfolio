@@ -1,0 +1,66 @@
+<section #section class="deploy" id="deploy">
+  <div class="deploy-sticky" data-pin>
+    <div class="deploy-main">
+      <div class="deploy-command" (appInView)="typeCommand()" [threshold]="0.5">
+        <b>$</b> {{ command() }}
+      </div>
+
+      <div class="deploy-percent" aria-live="off">
+        <span>{{ percent() }}</span><small>%</small>
+      </div>
+
+      <div class="deploy-stages mono upper">
+        @for (stage of stages(); track stage.name) {
+          <div
+            class="stage"
+            [class.running]="stage.state === 'running'"
+            [class.passed]="stage.state === 'passed'"
+          >
+            <span class="stage-name">{{ stage.name }}</span>
+            <span class="stage-bar"><i [style.width.%]="stage.fill * 100"></i></span>
+            <span class="stage-status">{{ stage.status }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="deploy-log" aria-hidden="true">
+      <div class="log-title mono upper">
+        <span>deploy.log</span>
+        <span>{{ logState() }}</span>
+      </div>
+      <div>
+        @for (line of visibleLog(); track line.at; let i = $index) {
+          <div class="log-line">
+            <span class="stamp">{{ stamp(i) }}</span>
+            <span [class.ok]="line.text.startsWith('✓')">{{ line.text }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="deploy-done" [style.clip-path]="doneClip()">
+      <span class="mono upper">✓ Deployed · ready for your team</span>
+      <h2>Looking for my next team.</h2>
+
+      <div class="done-row">
+        <p>
+          I'd like a full-time role where I can work on features from start to finish, frontend and
+          backend.
+        </p>
+
+        <div class="done-side">
+          <div class="done-facts mono">
+            <span><b>Location</b>Dhaka, GMT+6</span>
+            <span><b>Role</b>Full-stack</span>
+            <span><b>Start</b>Now</span>
+          </div>
+          <div class="done-actions">
+            <a class="btn btn--dark" [href]="'mailto:' + profile.email">Email me</a>
+            <a class="btn" [href]="profile.cv" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

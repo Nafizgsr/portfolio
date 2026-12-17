@@ -1,0 +1,81 @@
+.highlights {
+  margin-bottom: clamp(70px, 10vh, 110px);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  padding: 0 clamp(20px, 3.4vw, 48px);
+}
+
+.number {
+  padding-top: 24px;
+  border-top: 1px solid var(--ink);
+
+  b {
+    display: block;
+    font-size: clamp(64px, 8vw, 150px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    letter-spacing: -0.07em;
+  }
+
+  sup {
+    margin-left: 0.08em;
+    font-size: 0.3em;
+    letter-spacing: 0;
+    vertical-align: top;
+    color: var(--grey);
+  }
+
+  span {
+    display: block;
+    margin-top: 14px;
+    color: var(--grey);
+  }
+}
+
+.marquee {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1vh, 12px);
+  margin-top: clamp(28px, 5vh, 48px);
+  overflow: hidden;
+}
+
+.row {
+  white-space: nowrap;
+  font-size: clamp(50px, 6.4vw, 110px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  will-change: transform;
+
+  span {
+    margin-right: 0.35em;
+
+    &.outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink);
+    }
+  }
+
+  i {
+    margin-right: 0.35em;
+    font-style: normal;
+    color: var(--mint);
+  }
+}
+
+@media (max-width: 900px) {
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+
+  .number b {
+    font-size: clamp(56px, 17vw, 96px);
+  }
+}

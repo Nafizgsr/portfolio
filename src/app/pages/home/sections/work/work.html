@@ -1,0 +1,63 @@
+<section class="work sheet" id="work">
+  <div class="sheet__shade"></div>
+
+  <div class="container">
+    <div class="work-head">
+      <h2 appSplitHeading>Selected work</h2>
+      <p>Three products I worked on at Mass Data.</p>
+    </div>
+
+    <div class="work-grid">
+      <aside class="work-index">
+        <span class="index-label mono upper">Projects</span>
+        <div class="index-list">
+          @for (project of featured; track project.name; let i = $index) {
+            <div class="index-row" [class.active]="i === active()" (click)="scrollTo(i)">
+              <span class="index-number mono">0{{ i + 1 }}</span>
+              <div>
+                <b>{{ project.name }}</b>
+                <span class="index-kind mono upper">{{ project.featured!.title }}</span>
+                <div class="index-more">
+                  <div>
+                    <p>{{ project.featured!.summary }}</p>
+                    <div class="index-stack mono">
+                      @for (item of project.stack; track item) {
+                        <span>{{ item }}</span>
+                      }
+                    </div>
+                    <button
+                      class="btn"
+                      type="button"
+                      (click)="openProject(project); $event.stopPropagation()"
+                    >
+                      Read the details →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </aside>
+
+      <div class="work-shots">
+        @for (project of featured; track project.name; let i = $index) {
+          <app-project-card [project]="project" [index]="i" (open)="openProject(project)" />
+        }
+      </div>
+    </div>
+
+    <span class="work-more-label mono upper">More projects</span>
+
+    <div class="work-more">
+      @for (project of others; track project.name) {
+        <button type="button" (click)="openProject(project)">
+          <span class="name">{{ project.name }}</span>
+          <span class="short">{{ project.short }}</span>
+          <span class="year mono">{{ project.year }}</span>
+          <span class="arrow">→</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>

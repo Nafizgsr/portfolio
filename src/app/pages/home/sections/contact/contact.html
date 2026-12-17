@@ -1,0 +1,35 @@
+<section class="contact sheet" id="contact">
+  <div class="sheet__shade"></div>
+
+  <div class="container">
+    <span class="contact-label mono upper">Contact</span>
+    <canvas #canvas class="contact-canvas" role="img" aria-label="Say hello"></canvas>
+
+    <div class="contact-grid">
+      <p>
+        I'm looking for a full-time role. If you're hiring for full-stack or frontend work, I'd like
+        to hear from you.
+      </p>
+      <div class="contact-links">
+        <a class="btn" [href]="profile.github" target="_blank" rel="noopener"
+          >GitHub <span>↗</span></a
+        >
+        <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener"
+          >LinkedIn <span>↗</span></a
+        >
+        <a class="btn btn--dark" [href]="profile.cv" download>Download CV <span>↓</span></a>
+      </div>
+    </div>
+
+    <div class="contact-mail">
+      <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <button class="btn" type="button" (click)="copyEmail()">{{ copyLabel() }}</button>
+    </div>
+
+    <footer class="contact-footer mono upper">
+      <span>© {{ year }} {{ profile.name }}</span>
+      <span>{{ profile.area }} · {{ profile.timezone }}</span>
+      <span>Built with Angular</span>
+    </footer>
+  </div>
+</section>

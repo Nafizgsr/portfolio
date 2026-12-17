@@ -1,0 +1,55 @@
+<header class="navbar">
+  <div class="navbar-top">
+    <a class="navbar-name" href="#top" (click)="closeMenu()">
+      <span class="live-dot"></span>
+      Nafiz Ahmed
+    </a>
+
+    <nav class="navbar-links" aria-label="Primary">
+      @for (link of links; track link.id) {
+        <a [href]="'#' + link.id" [class.active]="activeId() === link.id">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="navbar-right mono">
+      <span class="navbar-clock">DHK {{ time() }}</span>
+      <button
+        class="navbar-toggle mono upper"
+        type="button"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        {{ menuOpen() ? 'Close' : 'Menu' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="navbar-bottom mono upper">
+    <span>{{ sectionLabel() }}</span>
+    <span class="navbar-progress">
+      <i><b [style.width.%]="progress()"></b></i>
+      <span>{{ progressText() }}</span>
+    </span>
+  </div>
+</header>
+
+<div class="mobile-menu" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
+  <nav aria-label="Mobile">
+    @for (link of links; track link.id; let i = $index) {
+      <a
+        [href]="'#' + link.id"
+        [class.active]="activeId() === link.id"
+        [style.--delay]="i * 0.05 + 's'"
+        (click)="closeMenu()"
+      >
+        <span class="mono">0{{ i + 1 }}</span>
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="mobile-menu-footer mono">
+    <span>Mohammadpur, Dhaka · GMT+6</span>
+    <span>DHK {{ time() }}</span>
+  </div>
+</div>

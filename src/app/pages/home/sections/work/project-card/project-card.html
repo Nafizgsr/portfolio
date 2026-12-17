@@ -1,0 +1,26 @@
+<article class="shot">
+  <div class="frame" (appInView)="compile()" [threshold]="0.35">
+    <canvas #canvas role="img" [attr.aria-label]="project().name + ' interface mockup'"></canvas>
+    @if (imageLoaded()) {
+      <img [src]="info().image" [alt]="project().name + ' screenshot'" />
+    }
+  </div>
+
+  <div class="caption mono upper">
+    <span
+      ><b>{{ numberText() }}</b> {{ project().name }}</span
+    >
+    <span>{{ project().role }}</span>
+  </div>
+
+  <div class="mobile-info">
+    <h3>{{ project().name }}</h3>
+    <p>{{ info().summary }}</p>
+    <div class="stack mono">
+      @for (item of project().stack; track item) {
+        <span>{{ item }}</span>
+      }
+    </div>
+    <button class="btn" type="button" (click)="open.emit()">Read the details →</button>
+  </div>
+</article>

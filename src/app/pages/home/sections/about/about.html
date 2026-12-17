@@ -1,0 +1,79 @@
+<section class="about sheet" id="about">
+  <div class="sheet__shade"></div>
+
+  <app-highlights />
+
+  <div class="container about-grid">
+    <div>
+      <span class="about-label mono upper">About</span>
+
+      <p #statement class="about-statement">
+        @for (word of words; track $index) {
+          <span [class.lit]="$index < litCount()">{{ word }} </span>
+        }
+      </p>
+
+      <div class="about-story">
+        @for (paragraph of story; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+    </div>
+
+    <aside class="about-side">
+      <figure class="about-photo">
+        <div class="frame" [class.empty]="photoFailed()">
+          @if (!photoFailed()) {
+            <img [src]="profile.aboutPhoto" [alt]="profile.name" (error)="photoFailed.set(true)" />
+          } @else {
+            <span class="mono">Your photo · 4:5</span>
+          }
+        </div>
+        <figcaption class="mono">
+          <span>{{ profile.area }}</span>
+          <span>{{ time() }} local</span>
+        </figcaption>
+      </figure>
+
+      <div
+        class="terminal"
+        aria-label="Profile summary"
+        (appInView)="runTerminal()"
+        [threshold]="0.35"
+      >
+        <div class="terminal-bar">
+          <span class="lights"><i></i><i></i><i class="on"></i></span>
+          <span class="mono">nafiz@dhaka: ~</span>
+        </div>
+
+        <div class="terminal-body">
+          @for (line of lines(); track $index) {
+            @switch (line.type) {
+              @case ('cmd') {
+                <div class="line">
+                  <span class="prompt">❯</span><span>{{ line.text }}</span>
+                </div>
+              }
+              @case ('out') {
+                <div class="line">
+                  <span class="output">{{ line.text }}</span>
+                </div>
+              }
+              @case ('kv') {
+                <div class="pairs">
+                  @for (row of line.rows; track row.label) {
+                    <span>{{ row.label }}</span>
+                    <span>{{ row.value }}</span>
+                  }
+                </div>
+              }
+            }
+          }
+          @if (finished()) {
+            <div class="line"><span class="prompt">❯</span><span class="cursor"></span></div>
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

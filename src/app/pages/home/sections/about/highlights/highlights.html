@@ -1,0 +1,27 @@
+<div #root class="highlights">
+  <div class="numbers">
+    @for (item of items; track item.label; let i = $index) {
+      <div class="number">
+        <b
+          >{{ counts()[i] }}
+          @if (item.suffix) {
+            <sup>{{ item.suffix }}</sup>
+          }
+        </b>
+        <span class="mono upper">{{ item.label }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    @for (row of rows; track $index; let r = $index) {
+      <div class="row" #row>
+        @for (copy of copies; track copy) {
+          @for (word of row; track word; let w = $index) {
+            <span [class.outline]="(w + r) % 2 === 0">{{ word }}</span><i>/</i>
+          }
+        }
+      </div>
+    }
+  </div>
+</div>
