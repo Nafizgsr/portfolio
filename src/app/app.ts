@@ -1,5 +1,6 @@
-import { Component, afterNextRender, inject } from '@angular/core';
+import { Component, afterNextRender, inject, isDevMode } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 import { Cursor } from './components/cursor/cursor';
 import { Navbar } from './components/navbar/navbar';
 import { ProjectDrawer } from './components/project-drawer/project-drawer';
@@ -17,6 +18,11 @@ export class App {
   private smoothScroll = inject(SmoothScrollService);
 
   constructor() {
+    injectSpeedInsights({
+      framework: 'angular',
+      debug: isDevMode(),
+    });
+
     afterNextRender(() => {
       this.pointer.start();
       this.smoothScroll.start();
