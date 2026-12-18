@@ -1,35 +1,40 @@
 <header class="navbar">
-  <div class="navbar-top">
-    <a class="navbar-name" href="#top" (click)="closeMenu()">
-      <span class="live-dot"></span>
-      Nafiz Ahmed
-    </a>
+  <a class="navbar-status mono upper" href="#top" (click)="closeMenu()">
+    <span class="live-dot"></span>
+    Open to roles
+  </a>
 
-    <nav class="navbar-links" aria-label="Primary">
-      @for (link of links; track link.id) {
-        <a [href]="'#' + link.id" [class.active]="activeId() === link.id">{{ link.label }}</a>
-      }
-    </nav>
-
-    <div class="navbar-right mono">
-      <span class="navbar-clock">DHK {{ time() }}</span>
-      <button
-        class="navbar-toggle mono upper"
-        type="button"
-        [attr.aria-expanded]="menuOpen()"
-        (click)="toggleMenu()"
+  <nav #pill class="navbar-pill mono upper" aria-label="Primary" (pointerleave)="hovered.set(null)">
+    <a class="navbar-mark" href="#top" (click)="closeMenu()">NA</a>
+    <span
+      class="navbar-blob"
+      [class.hidden]="!blob().width"
+      [style.left.px]="blob().left"
+      [style.width.px]="blob().width"
+    ></span>
+    @for (link of links; track link.id) {
+      <a
+        #link
+        [href]="'#' + link.id"
+        [attr.data-id]="link.id"
+        [class.lit]="litId() === link.id"
+        (pointerenter)="hovered.set(link.id)"
+        >{{ link.label }}</a
       >
-        {{ menuOpen() ? 'Close' : 'Menu' }}
-      </button>
-    </div>
-  </div>
+    }
+  </nav>
 
-  <div class="navbar-bottom mono upper">
-    <span>{{ sectionLabel() }}</span>
-    <span class="navbar-progress">
-      <i><b [style.width.%]="progress()"></b></i>
-      <span>{{ progressText() }}</span>
-    </span>
+  <div class="navbar-right mono upper">
+    <span class="navbar-clock">DHK {{ time() }}</span>
+    <a class="navbar-hire" href="#contact">Hire me →</a>
+    <button
+      class="navbar-toggle mono upper"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      {{ menuOpen() ? 'Close' : 'Menu' }}
+    </button>
   </div>
 </header>
 

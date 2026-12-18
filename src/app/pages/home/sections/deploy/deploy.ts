@@ -1,33 +1,10 @@
-import {
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import {
-  DEPLOY_COMMAND,
-  DEPLOY_LOG,
-  DEPLOY_STAGES,
-  PROFILE,
-} from '../../../../data/portfolio.data';
-import { InViewDirective } from '../../../../directives/in-view.directive';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { OFFER_FIELDS, PROFILE } from '../../../../data/portfolio.data';
 import { FrameService } from '../../../../services/frame.service';
 import { InViewService } from '../../../../services/in-view.service';
-import { clamp, ease, pinProgress, reducedMotion, wait } from '../../../../utils/motion';
-
-interface StageView {
-  name: string;
-  fill: number;
-  state: 'waiting' | 'running' | 'passed';
-  status: string;
-}
+import { clamp, ease, pinProgress, reducedMotion } from '../../../../utils/motion';
 
 @Component({
-  imports: [InViewDirective],
   selector: 'app-deploy',
   styleUrl: './deploy.scss',
   templateUrl: './deploy.html',
@@ -40,29 +17,22 @@ export class Deploy {
   sectionRef = viewChild.required<ElementRef<HTMLElement>>('section');
 
   profile = PROFILE;
+  year = new Date().getFullYear();
 
-  command = signal('');
   progress = signal(0);
   reveal = signal(0);
 
   percent = computed(() => Math.round(this.progress() * 100));
-  logState = computed(() =>
-    this.progress() >= 1 ? 'done' : this.progress() > 0 ? 'running' : 'waiting',
-  );
-  visibleLog = computed(() => DEPLOY_LOG.filter((line) => line.at <= this.progress()));
-  doneClip = computed(() => `inset(${(1 - this.reveal()) * 100}% 0 0 0)`);
-
-  stages = computed<StageView[]>(() =>
-    DEPLOY_STAGES.map((stage, i) => {
-      const fill = clamp(this.progress() * 4 - i, 0, 1);
-      const state = fill >= 1 ? 'passed' : fill > 0 ? 'running' : 'waiting';
-      const status =
-        state === 'passed' ? '✓ passed' : state === 'running' ? `${stage.verb}…` : 'waiting';
-      return { name: stage.name, fill, state, status };
+  fields = computed(() =>
+    OFFER_FIELDS.map((field, i) => {
+      const k = clamp((this.progress() - i * 0.08) / 0.1, 0, 1);
+      return { label: field.label, text: field.value.slice(0, Math.round(field.value.length * k)) };
     }),
   );
-
-  private typed = false;
+  sign = computed(() => clamp((this.progress() - 0.5) / 0.18, 0, 1).toFixed(3));
+  ink = computed(() => clamp((this.progress() - 0.66) / 0.05, 0, 1).toFixed(2));
+  stamp = computed(() => ease(clamp((this.progress() - 0.7) / 0.06, 0, 1)).toFixed(3));
+  doneClip = computed(() => `inset(${((1 - this.reveal()) * 100).toFixed(2)}% 0 0 0)`);
 
   constructor() {
     afterNextRender(() => {
@@ -75,13 +45,9 @@ export class Deploy {
       const stop = this.frame.add(() => {
         if (!visible) return;
 
-        const progress = pinProgress(section);
-        const k = Math.round(clamp(progress / 0.8, 0, 1) * 100) / 100;
-        const reveal = reduceMotion
-          ? progress > 0.85
-            ? 1
-            : 0
-          : ease(clamp((progress - 0.82) / 0.16, 0, 1));
+        const p = pinProgress(section);
+        const k = reduceMotion ? (p > 0.05 ? 1 : 0) : Math.round(clamp(p / 0.82, 0, 1) * 200) / 200;
+        const reveal = reduceMotion ? (p > 0.85 ? 1 : 0) : ease(clamp((p - 0.84) / 0.14, 0, 1));
 
         if (k !== this.progress()) this.progress.set(k);
         if (Math.abs(reveal - this.reveal()) > 0.001) this.reveal.set(reveal);
@@ -89,20 +55,5 @@ export class Deploy {
 
       this.destroyRef.onDestroy(stop);
     });
-  }
-
-  async typeCommand() {
-    if (this.typed) return;
-    this.typed = true;
-
-    const delay = reducedMotion() ? 0 : 45;
-    for (const char of DEPLOY_COMMAND) {
-      this.command.update((text) => text + char);
-      await wait(delay);
-    }
-  }
-
-  stamp(i: number) {
-    return `${String((i * 7) % 60).padStart(2, '0')}.${String((i * 37) % 1000).padStart(3, '0')}`;
   }
 }

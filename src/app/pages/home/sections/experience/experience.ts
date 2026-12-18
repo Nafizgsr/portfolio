@@ -10,7 +10,7 @@ import {
 import { JOBS } from '../../../../data/portfolio.data';
 import { SplitHeadingDirective } from '../../../../directives/split-heading.directive';
 import { FrameService } from '../../../../services/frame.service';
-import { isDesktop, pinProgress } from '../../../../utils/motion';
+import { isDesktop, pinProgress, scrollGate } from '../../../../utils/motion';
 
 @Component({
   imports: [SplitHeadingDirective],
@@ -33,7 +33,10 @@ export class Experience {
 
   constructor() {
     afterNextRender(() => {
-      const stop = this.frame.add(() => this.update());
+      const changed = scrollGate();
+      const stop = this.frame.add(() => {
+        if (changed()) this.update();
+      });
       this.destroyRef.onDestroy(stop);
     });
   }

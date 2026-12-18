@@ -71,3 +71,17 @@ export function dhakaTime() {
 export function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
+
+export function scrollGate() {
+  let y = NaN;
+  let w = NaN;
+  let h = NaN;
+
+  return () => {
+    if (scrollY === y && innerWidth === w && innerHeight === h) return false;
+    y = scrollY;
+    w = innerWidth;
+    h = innerHeight;
+    return true;
+  };
+}

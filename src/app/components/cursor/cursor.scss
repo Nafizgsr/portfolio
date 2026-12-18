@@ -1,3 +1,5 @@
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
 .grain {
   position: fixed;
   inset: -50%;
@@ -8,6 +10,7 @@
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1s steps(4) infinite;
+  will-change: transform;
 }
 
 @keyframes grain {
@@ -24,64 +27,95 @@
   }
 }
 
-.cursor {
+.cursor-dot,
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 90;
-  color: #fff;
-  mix-blend-mode: difference;
+  z-index: 96;
   pointer-events: none;
+  mix-blend-mode: difference;
   transform: translate(-100px, -100px);
+  will-change: transform;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    background: #fff;
-    transition:
-      left 0.2s,
-      top 0.2s,
-      width 0.2s,
-      height 0.2s;
-  }
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 0;
 
   &::before {
-    top: 0;
-    left: -9px;
-    width: 19px;
-    height: 1px;
-  }
-
-  &::after {
-    top: -9px;
-    left: 0;
-    width: 1px;
-    height: 19px;
-  }
-
-  &.big::before {
-    left: -22px;
-    width: 45px;
-  }
-
-  &.big::after {
-    top: -22px;
-    height: 45px;
+    content: '';
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    transition:
+      width 0.4s $ease-out,
+      height 0.4s $ease-out,
+      background 0.3s,
+      border-color 0.3s,
+      opacity 0.3s;
   }
 
   span {
     position: absolute;
-    top: 10px;
-    left: 12px;
+    color: #000;
     font-size: 10px;
     white-space: nowrap;
-    opacity: 0.8;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.25s,
+      transform 0.4s $ease-out;
+  }
+
+  &.hover::before {
+    width: 58px;
+    height: 58px;
+    border-color: #fff;
+  }
+
+  &.label::before {
+    width: 76px;
+    height: 76px;
+    border-color: #fff;
+    background: #fff;
+  }
+
+  &.label span {
+    opacity: 1;
+    transform: none;
+  }
+
+  &.down::before {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.label.down::before {
+    width: 64px;
+    height: 64px;
+  }
+
+  &.hidden::before {
+    opacity: 0;
   }
 }
 
 @media (hover: none) {
-  .cursor {
+  .cursor-dot,
+  .cursor-ring {
     display: none;
   }
 }

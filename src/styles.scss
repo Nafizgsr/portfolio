@@ -199,3 +199,13 @@ body.no-scroll {
 main {
   display: block;
 }
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}

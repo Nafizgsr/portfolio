@@ -1,11 +1,14 @@
 import {
   Component,
   DestroyRef,
+  ElementRef,
   NgZone,
   afterNextRender,
   computed,
+  effect,
   inject,
   signal,
+  viewChildren,
 } from '@angular/core';
 import { SECTIONS } from '../../data/portfolio.data';
 import { dhakaTime } from '../../utils/motion';
@@ -21,21 +24,23 @@ export class Navbar {
   private destroyRef = inject(DestroyRef);
 
   links = SECTIONS.filter((section) => section.inNav);
+  linkRefs = viewChildren<ElementRef<HTMLAnchorElement>>('link');
 
   time = signal('--:--');
   activeId = signal('top');
-  progress = signal(0);
+  hovered = signal<string | null>(null);
   menuOpen = signal(false);
+  blob = signal({ left: 0, width: 0 });
 
-  sectionLabel = computed(() => {
-    const index = SECTIONS.findIndex((section) => section.id === this.activeId());
-    const section = SECTIONS[Math.max(index, 0)];
-    return `${String(Math.max(index, 0)).padStart(2, '0')} / ${section.label}`;
-  });
-
-  progressText = computed(() => `${String(Math.round(this.progress())).padStart(3, '0')}%`);
+  litId = computed(() => this.hovered() ?? this.activeId());
 
   constructor() {
+    effect(() => {
+      const id = this.litId();
+      this.linkRefs();
+      requestAnimationFrame(() => this.moveBlob(id));
+    });
+
     afterNextRender(() => {
       this.updateClock();
       const clockTimer = setInterval(() => this.updateClock(), 15000);
@@ -43,7 +48,7 @@ export class Navbar {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) this.activeId.set(entry.target.id);
+            if (entry.isIntersecting) this.zone.run(() => this.activeId.set(entry.target.id));
           });
         },
         { rootMargin: '-45% 0px -50% 0px' },
@@ -64,33 +69,23 @@ export class Navbar {
       mutations.observe(document.body, { childList: true, subtree: true });
       attach();
 
-      const onScroll = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        const value = max > 0 ? (scrollY / max) * 100 : 0;
-        if (Math.round(value) !== Math.round(this.progress()))
-          this.zone.run(() => this.progress.set(value));
-      };
-
       const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape' && this.menuOpen()) this.zone.run(() => this.closeMenu());
       };
 
       const onResize = () => {
+        this.moveBlob(this.litId());
         if (innerWidth > 900 && this.menuOpen()) this.zone.run(() => this.closeMenu());
       };
 
-      this.zone.runOutsideAngular(() => {
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onResize);
-      });
+      this.zone.runOutsideAngular(() => window.addEventListener('resize', onResize));
       window.addEventListener('keydown', onKey);
-      onScroll();
+      document.fonts.ready.then(() => this.moveBlob(this.litId()));
 
       this.destroyRef.onDestroy(() => {
         clearInterval(clockTimer);
         observer.disconnect();
         mutations.disconnect();
-        window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', onResize);
         window.removeEventListener('keydown', onKey);
         document.body.classList.remove('no-scroll');
@@ -110,6 +105,18 @@ export class Navbar {
   closeMenu() {
     this.menuOpen.set(false);
     document.body.classList.remove('no-scroll');
+  }
+
+  private moveBlob(id: string) {
+    const link = this.linkRefs().find((ref) => ref.nativeElement.dataset['id'] === id)?.nativeElement;
+    const current = this.blob();
+
+    if (!link) {
+      if (current.width) this.blob.set({ left: current.left, width: 0 });
+      return;
+    }
+
+    this.blob.set({ left: link.offsetLeft, width: link.offsetWidth });
   }
 
   private updateClock() {

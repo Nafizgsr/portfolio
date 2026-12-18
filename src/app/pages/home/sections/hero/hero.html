@@ -1,50 +1,60 @@
-<section #section class="hero" id="top" data-no-stack [class.is-ready]="ready()">
-  <div class="hero-sticky">
-    <div #eyebrow class="hero-eyebrow mono upper fade-in" style="--delay: 0.1s">
-      <span>Full-stack developer · Dhaka</span>
-      <span class="hint">Open to full-time roles</span>
-    </div>
-
-    <canvas #canvas class="hero-canvas" role="img" [attr.aria-label]="profile.name"></canvas>
-
-    <div #sheet class="hero-sheet">
-      <div class="sheet-content">
-        <div class="intro">
-          <div class="portrait" [class.empty]="photoFailed()">
-            @if (!photoFailed()) {
-              <img [src]="profile.photo" [alt]="profile.name" (error)="photoFailed.set(true)" />
-            } @else {
-              <span class="mono">your<br />photo</span>
-            }
-          </div>
-          <div>
-            <span class="greeting mono upper">Hi, I'm Nafiz</span>
-            <p>
-              I build web apps from start to finish.
-              <span
-                >The screens people use, and the APIs, databases and background jobs behind
-                them.</span
-              >
-            </p>
-          </div>
-        </div>
-
-        <div class="meta mono">
-          @for (item of meta; track item.label) {
-            <span>{{ item.label }}</span>
-            @if (item.label === 'Status') {
-              <span class="live"><span class="live-dot"></span>{{ item.value }}</span>
-            } @else {
-              <span>{{ item.value }}</span>
-            }
-          }
-        </div>
-
-        <div class="actions">
-          <a class="btn btn--dark" href="#work">See my work</a>
-          <a class="btn" href="#contact">Contact</a>
-        </div>
+<section #section class="hero" id="top" [class.is-ready]="ready()" [class.paused]="!playing()">
+  <div class="hero-side">
+    <div class="who fade-in" style="--delay: 0.1s">
+      @if (!photoFailed()) {
+        <img [src]="profile.photo" [alt]="profile.name" (error)="photoFailed.set(true)" />
+      } @else {
+        <span class="who-empty mono">NA</span>
+      }
+      <div>
+        <b>{{ profile.name }}</b>
+        <small class="mono upper">{{ profile.role }} · Dhaka</small>
       </div>
     </div>
+
+    <h1 class="fade-in" style="--delay: 0.2s">
+      Hi, I'm Nafiz. <span>I build web apps, front to back.</span>
+    </h1>
+
+    <p class="fade-in" style="--delay: 0.3s">
+      For the past four years I've built hospital systems, CRMs and SaaS products, from the screens
+      people use to the APIs and databases behind them. Now I'm looking for my next full-time team.
+    </p>
+
+    <div class="actions fade-in" style="--delay: 0.4s">
+      <div class="split">
+        <a href="#work">See</a>
+        <a href="#work">My work<i></i></a>
+      </div>
+      <a class="ghost" [href]="profile.cv" download data-no-scroll>Download CV</a>
+    </div>
+
+    <div class="cue mono upper fade-in" style="--delay: 0.6s">
+      <span class="ring"></span>
+      Scroll to see more
+    </div>
   </div>
+
+  <div class="hero-code">
+    <div class="columns" aria-hidden="true">
+      @for (column of columns; track $index) {
+        <div class="column">
+          <div class="track mono">
+            @for (line of column; track $index) {
+              <span>{{ line || ' ' }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <h2 class="name fade-in" style="--delay: 0.3s">NAFIZ<br />AHMED</h2>
+
+    <a class="hero-more mono upper" href="#work" data-cursor="Open">
+      <span>Case studies</span>
+      <i>+</i>
+    </a>
+  </div>
+
+  <div class="sheet__shade"></div>
 </section>

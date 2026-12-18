@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HIGHLIGHTS, MARQUEE_ROWS } from '../../../../../data/portfolio.data';
 import { FrameService } from '../../../../../services/frame.service';
-import { clamp, ease, reducedMotion } from '../../../../../utils/motion';
+import { clamp, ease, reducedMotion, scrollGate } from '../../../../../utils/motion';
 
 @Component({
   imports: [],
@@ -35,7 +35,10 @@ export class Highlights {
     afterNextRender(() => {
       const reduceMotion = reducedMotion();
 
+      const changed = scrollGate();
+
       const stop = this.frame.add(() => {
+        if (!changed()) return;
         const root = this.rootRef().nativeElement;
         const rect = root.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > innerHeight) return;

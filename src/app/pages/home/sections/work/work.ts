@@ -12,6 +12,7 @@ import { SplitHeadingDirective } from '../../../../directives/split-heading.dire
 import { Project } from '../../../../models/portfolio.model';
 import { FrameService } from '../../../../services/frame.service';
 import { ProjectDrawerService } from '../../../../services/project-drawer.service';
+import { scrollGate } from '../../../../utils/motion';
 import { SmoothScrollService } from '../../../../services/smooth-scroll.service';
 import { ProjectCard } from './project-card/project-card';
 
@@ -36,7 +37,10 @@ export class Work {
 
   constructor() {
     afterNextRender(() => {
-      const stop = this.frame.add(() => this.trackActive());
+      const changed = scrollGate();
+      const stop = this.frame.add(() => {
+        if (changed()) this.trackActive();
+      });
       this.destroyRef.onDestroy(stop);
     });
   }

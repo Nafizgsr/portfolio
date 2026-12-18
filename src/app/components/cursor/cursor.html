@@ -1,5 +1,14 @@
 <div class="grain" aria-hidden="true"></div>
 
-<div #cross class="cursor" [class.big]="big()" aria-hidden="true">
-  <span #coords class="mono">x 0000 y 0000</span>
+<div #dot class="cursor-dot" aria-hidden="true"></div>
+<div
+  #ring
+  class="cursor-ring"
+  [class.hover]="mode() === 'hover'"
+  [class.label]="mode() === 'label'"
+  [class.down]="down()"
+  [class.hidden]="hidden()"
+  aria-hidden="true"
+>
+  <span class="mono upper">{{ label() }}</span>
 </div>

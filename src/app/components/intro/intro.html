@@ -1,0 +1,7 @@
+@if (playing()) {
+  <div class="intro" aria-hidden="true">
+    @for (word of words; track word; let i = $index) {
+      <span [style.--i]="i">{{ word }}</span>
+    }
+  </div>
+}

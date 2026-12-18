@@ -1,6 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
 import { FrameService } from '../../services/frame.service';
-import { clamp, isDesktop, reducedMotion } from '../../utils/motion';
+import { clamp, isDesktop, reducedMotion, scrollGate } from '../../utils/motion';
 import { About } from './sections/about/about';
 import { Capabilities } from './sections/capabilities/capabilities';
 import { Contact } from './sections/contact/contact';
@@ -28,14 +28,34 @@ export class Home {
       const sections = Array.from(
         this.element.nativeElement.querySelectorAll<HTMLElement>('main > * > section'),
       );
-      const stop = this.frame.add(() => this.stackSheets(sections));
+      const changed = scrollGate();
+      const stop = this.frame.add(() => {
+        if (changed()) this.stackSheets(sections);
+      });
 
       this.destroyRef.onDestroy(stop);
     });
   }
 
+  private applied = new WeakMap<HTMLElement, string>();
+
+  private set(element: HTMLElement, transform: string, filter: string) {
+    const key = transform + '|' + filter;
+    if (this.applied.get(element) === key) return;
+    this.applied.set(element, key);
+    element.style.transform = transform;
+    element.style.filter = filter;
+  }
+
+  private setShade(shade: HTMLElement | null, value: number) {
+    if (!shade) return;
+    const opacity = value.toFixed(3);
+    if (shade.style.opacity !== opacity) shade.style.opacity = opacity;
+  }
+
   private stackSheets(sections: HTMLElement[]) {
     const desktop = isDesktop();
+    const tops = sections.map((section) => section.getBoundingClientRect().top);
 
     sections.forEach((section, i) => {
       const next = sections[i + 1];
@@ -44,30 +64,19 @@ export class Home {
       const pinned = section.querySelector<HTMLElement>(':scope > [data-pin]');
       const target = pinned ?? section;
       const shade = section.querySelector<HTMLElement>(':scope > .sheet__shade');
-
-      if (!desktop || !next.classList.contains('sheet')) {
-        target.style.transform = '';
-        target.style.filter = '';
-        if (shade) shade.style.opacity = '0';
-        return;
-      }
-
-      const top = next.getBoundingClientRect().top;
-      const k = clamp(1 - top / innerHeight, 0, 1);
+      const k = desktop && next.classList.contains('sheet') ? clamp(1 - tops[i + 1] / innerHeight, 0, 1) : 0;
 
       if (k <= 0) {
-        target.style.transform = '';
-        target.style.filter = '';
-        if (shade) shade.style.opacity = '0';
+        this.set(target, '', '');
+        this.setShade(shade, 0);
         return;
       }
 
       if (pinned) {
-        target.style.transform = `scale(${1 - k * 0.06})`;
-        target.style.filter = `brightness(${1 - k * 0.5})`;
+        this.set(target, `scale(${(1 - k * 0.06).toFixed(4)})`, `brightness(${(1 - k * 0.5).toFixed(3)})`);
       } else {
-        target.style.transform = `scale(${1 - k * 0.04})`;
-        if (shade) shade.style.opacity = String(k * 0.5);
+        this.set(target, `scale(${(1 - k * 0.04).toFixed(4)})`, '');
+        this.setShade(shade, k * 0.5);
       }
     });
   }

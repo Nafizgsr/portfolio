@@ -8,155 +8,155 @@
 .deploy-sticky {
   position: sticky;
   top: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: stretch;
-  height: 100vh;
-  min-height: 640px;
-  padding: 110px clamp(20px, 3.4vw, 48px) 70px;
-  overflow: hidden;
-}
-
-.deploy-main {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.deploy-command {
-  min-height: 1.6em;
-  font:
-    500 clamp(15px, 1.4vw, 19px) 'Geist Mono',
-    monospace;
-  color: #bdbab2;
-
-  b {
-    font-weight: 500;
-    color: var(--mint);
-  }
-}
-
-.deploy-percent {
-  display: flex;
-  align-items: flex-start;
-  margin: 24px 0 28px;
-  font-size: clamp(120px, 17vw, 260px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 0.85;
-  letter-spacing: -0.07em;
-
-  small {
-    margin: 0.25em 0 0 0.1em;
-    font-size: 0.28em;
-    letter-spacing: -0.02em;
-    color: var(--grey-light);
-  }
-}
-
-.deploy-stages {
-  display: grid;
-  gap: 12px;
-}
-
-.stage {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr) 92px;
-  gap: 16px;
   align-items: center;
-}
-
-.stage-name {
-  color: #bdbab2;
-}
-
-.stage-bar {
-  height: 6px;
+  justify-content: center;
+  height: 100vh;
+  min-height: 680px;
+  padding: 90px clamp(20px, 4vw, 64px) 50px;
   overflow: hidden;
-  border-radius: 3px;
-  background: #222522;
-
-  i {
-    display: block;
-    height: 100%;
-    border-radius: 3px;
-    background: var(--mint);
-  }
+  background: var(--black);
 }
 
-.stage-status {
-  justify-self: end;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #1d201d;
-  color: var(--grey-light);
-
-  .running & {
-    color: #f2c46d;
-  }
-
-  .passed & {
-    background: var(--mint);
-    color: #0b0c0b;
-  }
+.deploy-hint {
+  position: absolute;
+  top: 100px;
+  right: clamp(20px, 3.4vw, 48px);
+  color: #5c5a55;
 }
 
-.deploy-log {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px 18px;
-  overflow: hidden;
-  border: 1px solid #262926;
-  border-radius: 14px;
-  background: #0d0e0d;
-  font:
-    12.5px/1.8 'Geist Mono',
-    monospace;
-  color: #a8a59d;
+.paper {
+  position: relative;
+  width: min(100%, 640px);
+  padding: 46px 50px 40px;
+  border-radius: 6px;
+  background: #f4f1ea;
+  color: var(--ink);
+  box-shadow: 0 60px 100px -40px #000;
+  transform: rotate(-1deg);
 }
 
-.log-title {
+.paper-head {
   display: flex;
   justify-content: space-between;
-  margin-bottom: auto;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #262926;
-  color: var(--grey-light);
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d6d1c5;
+  color: var(--grey);
+  font-size: 11px;
 }
 
-.log-line {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.paper h3 {
+  margin: 26px 0 6px;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
 
-  .stamp {
-    margin-right: 10px;
-    color: #5c5a55;
+.paper-sub {
+  margin: 0 0 22px;
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #d6d1c5;
+  font-size: 15px;
+
+  span {
+    padding-top: 3px;
+    color: var(--grey);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  .ok {
-    color: var(--mint);
+  b {
+    min-height: 1.4em;
+    font-weight: 500;
   }
+}
+
+.signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 74px;
+
+  div {
+    position: relative;
+    padding-top: 8px;
+    border-top: 1px solid var(--ink);
+    color: var(--grey);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  svg {
+    position: absolute;
+    left: 4px;
+    bottom: calc(100% - 6px);
+    width: 220px;
+    height: 70px;
+    overflow: visible;
+  }
+
+  text {
+    font: 600 52px Caveat, cursive;
+    letter-spacing: 0;
+    text-transform: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+    stroke-dasharray: 420;
+    stroke-dashoffset: calc(420 - var(--s, 0) * 420);
+  }
+
+  .ink {
+    fill: var(--ink);
+    fill-opacity: var(--sf, 0);
+    stroke: none;
+  }
+}
+
+.paper-stamp {
+  position: absolute;
+  top: 120px;
+  right: 40px;
+  padding: 10px 16px;
+  border: 3px solid #1f9d5c;
+  border-radius: 8px;
+  color: #1f9d5c;
+  font: 700 20px 'Geist Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: var(--st, 0);
+  transform: rotate(-12deg) scale(calc(2 - var(--st, 0)));
 }
 
 .deploy-done {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 28px;
-  padding: 0 clamp(20px, 3.4vw, 48px);
-  background: var(--mint);
-  color: #0b0c0b;
+  padding: 0 clamp(24px, 7vw, 120px);
+  background: var(--cream);
+  color: var(--ink);
+
+  > .mono {
+    color: #1f9d5c;
+  }
 
   h2 {
-    max-width: 6.4em;
-    font-size: clamp(56px, 8.4vw, 136px);
-    line-height: 0.88;
-    letter-spacing: -0.06em;
+    margin: 18px 0 26px;
+    font-size: clamp(48px, 7vw, 112px);
+    line-height: 0.95;
   }
 }
 
@@ -165,14 +165,13 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 24px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(11, 12, 11, 0.3);
+  gap: 32px;
 
   p {
-    max-width: 480px;
+    max-width: 520px;
     margin: 0;
-    font-size: 18px;
+    color: var(--grey);
+    font-size: 19px;
   }
 }
 
@@ -180,17 +179,21 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 18px;
+  gap: 20px;
 }
 
 .done-facts {
   display: flex;
   gap: 28px;
+  font-size: 13px;
 
   b {
     display: block;
+    color: var(--grey);
+    font-size: 11px;
     font-weight: 500;
-    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -199,35 +202,62 @@
   gap: 8px;
 
   .btn {
-    border-color: #0b0c0b;
+    padding: 14px 22px;
+    border-color: var(--ink);
 
     &:hover {
-      background: #0b0c0b;
-      border-color: #0b0c0b;
-      color: var(--mint);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
     }
   }
 
   .btn--dark {
-    background: #0b0c0b;
-    color: var(--mint);
+    background: var(--ink);
+    color: var(--cream);
+
+    &:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
+    }
   }
 }
 
 @media (max-width: 900px) {
   .deploy-sticky {
-    grid-template-columns: 1fr;
-    padding-top: 90px;
-    padding-bottom: 40px;
+    padding: 80px 16px 30px;
   }
 
-  .deploy-log {
-    display: none;
+  .paper {
+    padding: 30px 22px 26px;
+    transform: none;
   }
 
-  .stage {
-    grid-template-columns: 70px minmax(0, 1fr) 92px;
-    gap: 12px;
+  .paper h3 {
+    margin-top: 20px;
+    font-size: 28px;
+  }
+
+  .field {
+    grid-template-columns: 92px 1fr;
+    font-size: 14px;
+  }
+
+  .signatures {
+    margin-top: 60px;
+    gap: 16px;
+
+    svg {
+      width: 150px;
+      height: 48px;
+    }
+  }
+
+  .paper-stamp {
+    top: 90px;
+    right: 16px;
+    font-size: 16px;
   }
 
   .done-side {

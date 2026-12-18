@@ -1,46 +1,44 @@
 <section #section class="deploy" id="deploy">
   <div class="deploy-sticky" data-pin>
-    <div class="deploy-main">
-      <div class="deploy-command" (appInView)="typeCommand()" [threshold]="0.5">
-        <b>$</b> {{ command() }}
+    <span class="deploy-hint mono upper">Offer · {{ percent() }}%</span>
+
+    <div
+      class="paper"
+      [style.--s]="sign()"
+      [style.--sf]="ink()"
+      [style.--st]="stamp()"
+    >
+      <div class="paper-head mono upper">
+        <span>Offer of employment</span>
+        <span>Dhaka · {{ year }}</span>
       </div>
 
-      <div class="deploy-percent" aria-live="off">
-        <span>{{ percent() }}</span><small>%</small>
+      <h3>Welcome aboard.</h3>
+      <p class="paper-sub">This letter confirms the details of your new team member.</p>
+
+      @for (field of fields(); track field.label) {
+        <div class="field">
+          <span>{{ field.label }}</span>
+          <b>{{ field.text }}</b>
+        </div>
+      }
+
+      <div class="signatures">
+        <div>
+          Candidate signature
+          <svg viewBox="0 0 220 70" aria-hidden="true">
+            <text class="ink" x="0" y="55">Nafiz Ahmed</text>
+            <text x="0" y="55">Nafiz Ahmed</text>
+          </svg>
+        </div>
+        <div>Your signature</div>
       </div>
 
-      <div class="deploy-stages mono upper">
-        @for (stage of stages(); track stage.name) {
-          <div
-            class="stage"
-            [class.running]="stage.state === 'running'"
-            [class.passed]="stage.state === 'passed'"
-          >
-            <span class="stage-name">{{ stage.name }}</span>
-            <span class="stage-bar"><i [style.width.%]="stage.fill * 100"></i></span>
-            <span class="stage-status">{{ stage.status }}</span>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="deploy-log" aria-hidden="true">
-      <div class="log-title mono upper">
-        <span>deploy.log</span>
-        <span>{{ logState() }}</span>
-      </div>
-      <div>
-        @for (line of visibleLog(); track line.at; let i = $index) {
-          <div class="log-line">
-            <span class="stamp">{{ stamp(i) }}</span>
-            <span [class.ok]="line.text.startsWith('✓')">{{ line.text }}</span>
-          </div>
-        }
-      </div>
+      <span class="paper-stamp">Accepted</span>
     </div>
 
     <div class="deploy-done" [style.clip-path]="doneClip()">
-      <span class="mono upper">✓ Deployed · ready for your team</span>
+      <span class="mono upper">✓ Signed · ready for your team</span>
       <h2>Looking for my next team.</h2>
 
       <div class="done-row">
@@ -57,7 +55,7 @@
           </div>
           <div class="done-actions">
             <a class="btn btn--dark" [href]="'mailto:' + profile.email">Email me</a>
-            <a class="btn" [href]="profile.cv" download>Download CV</a>
+            <a class="btn" [href]="profile.cv" download data-no-scroll>Download CV</a>
           </div>
         </div>
       </div>

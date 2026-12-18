@@ -12,7 +12,7 @@ import { InViewDirective } from '../../../../directives/in-view.directive';
 import { TerminalStep } from '../../../../models/portfolio.model';
 import { FrameService } from '../../../../services/frame.service';
 import { Highlights } from './highlights/highlights';
-import { dhakaTime, reducedMotion, viewProgress, wait } from '../../../../utils/motion';
+import { dhakaTime, reducedMotion, scrollGate, viewProgress, wait } from '../../../../utils/motion';
 
 @Component({
   imports: [InViewDirective, Highlights],
@@ -43,7 +43,10 @@ export class About {
       const reduceMotion = reducedMotion();
       const clock = setInterval(() => this.time.set(dhakaTime()), 15000);
 
+      const changed = scrollGate();
+
       const stop = this.frame.add(() => {
+        if (!changed()) return;
         const progress = reduceMotion ? 1 : viewProgress(this.statementRef().nativeElement);
         const count = Math.ceil(progress * this.words.length);
         if (count !== this.litCount()) this.litCount.set(count);
